@@ -23,7 +23,7 @@ For every Python repo, whether an app run from its checkout or a package publish
 - **Typing**
   - **Structured data**: A `@dataclass` for a value the code builds, a `TypedDict` for a dict shaped from outside (an API response, a config file), and a `StrEnum` for a fixed set of strings.
 - **Style**
-  - **Mapping a callable**: Lean toward `map` where it reads at a glance: a builtin conversion (`list(map(str, ids))`, not `[str(i) for i in ids]`) or a short helper or method fed straight into a call that takes an iterable (`", ".join(map(str, ids))`, `any(map(name.endswith, suffixes))`). Where the loop variable's name says something the callable's doesn't, as with a domain function over a named collection (`[standardize(a) for a in track.artists]`), a comprehension is fine. Ruff's `C417` flags a `map` with a `lambda`; where one reads better, keep it with `# noqa: C417` and a reason.
+  - **Mapping a callable**: Where a call takes any iterable (`join`, `any`, `all`, `sorted`, a parameter typed `Iterable`), pass it `map(f, xs)` rather than a generator expression that only calls `f`: `", ".join(map(str, ids))`, not `", ".join(str(i) for i in ids)`. Where a list or set is needed, use a comprehension, not a `map` wrapped in `list()` or `set()`. Ruff's `C417` flags a `map` with a `lambda`; where one reads better, keep it with `# noqa: C417` and a reason.
 - **Layout**
   - **Apps run from their checkout**: List the packages and top-level modules in `[tool.setuptools]`, so the editable install makes them importable anywhere in the venv, and a script in a subfolder runs directly as well as with `python -m`.
 - **Testing**: pytest, with `testpaths` set in `pyproject.toml`, run from the repo root.

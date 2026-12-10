@@ -115,9 +115,9 @@ secrets: inherit
 
 ## Biome config
 
-`biome.base.jsonc` rides the same sync as the markdown: it lands in `conventions/` like everything else, and the repo's `biome.json` extends it.
+`biome.base.jsonc` rides the same sync as the markdown: it lands in `conventions/` like everything else, and the repo's `biome.jsonc` extends it.
 
-```json
+```jsonc
 {
   "extends": ["./conventions/biome.base.jsonc"],
   "files": { "includes": ["**", "!!conventions"] }
@@ -131,7 +131,7 @@ It is distributed by copy rather than as an npm package to match the way convent
 **What belongs where.**
 
 - **The base** holds formatter style, Markdown and YAML formatting, and the rules it raises from warning to error. Each setting's reason is a comment beside it in [`biome.base.jsonc`](conventions/biome.base.jsonc).
-- **The repo's own `biome.json`** holds everything the shared file cannot know: `files.includes`, test-file `overrides`, and framework rules.
+- **The repo's own `biome.jsonc`** holds everything the shared file cannot know: `files.includes`, test-file `overrides`, and framework rules.
 
 The base deliberately stops short of enforcing every rule the conventions state, as the specifics may vary per repo; its `linter` comment says which. A repo that wants the stricter rules configures them itself.
 
@@ -142,7 +142,7 @@ pnpm install
 pnpm check      # pnpm check:fix to apply
 ```
 
-**Sync it alongside `typescript.md`.** The sync deletes `conventions/` before copying, so a repo that lists `typescript.md` but forgets `biome.base.jsonc` gets a `biome.json` pointing at a file that no longer exists. The failure is loud, but avoidable.
+**Sync it alongside `typescript.md`.** The sync deletes `conventions/` before copying, so a repo that lists `typescript.md` but forgets `biome.base.jsonc` gets a `biome.jsonc` pointing at a file that no longer exists. The failure is loud, but avoidable.
 
 ### Notes
 

@@ -199,7 +199,7 @@ jobs:
       version: ${{ steps.build.outputs.version }}
       artifact-name: ${{ steps.build.outputs.artifact-name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: build
         uses: bvandrc/bvandrc-conventions/.github/actions/pypi-build@main
 
@@ -214,11 +214,11 @@ jobs:
       contents: write # to fill in the release's notes and attach the distributions to it
       id-token: write # for PyPI's trusted publishing
     steps:
-      - uses: actions/checkout@v4 # for CHANGELOG.md
+      - uses: actions/checkout@v7 # for CHANGELOG.md
       - uses: bvandrc/bvandrc-conventions/.github/actions/release-notes-from-changelog@main
         with:
           version: ${{ needs.build.outputs.version }}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ needs.build.outputs.artifact-name }}
           path: dist/
@@ -251,7 +251,7 @@ jobs:
     name: Sync Release Notes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4 # for CHANGELOG.md
+      - uses: actions/checkout@v7 # for CHANGELOG.md
       - uses: bvandrc/bvandrc-conventions/.github/actions/sync-release-notes@main
         with:
           dry-run: ${{ inputs.dry_run }}

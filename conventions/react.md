@@ -32,10 +32,7 @@ Builds on `./typescript.md`; follow it too.
   - **Refs**: Take `ref` as a plain prop, which React 19 passes through like any other, rather than wrapping the component in `forwardRef`.
   - **Children**: Declare `children: React.ReactNode` yourself, not `React.PropsWithChildren`, which makes it optional. Mark it optional only where the component is meant to render without any. Put it last in the props type.
 - **Context**: Render the context itself as its provider (`<ThemeContext value={theme}>`), not `<ThemeContext.Provider>`, which React 19 makes unnecessary and plans to deprecate.
-- **Event listeners**
-  - **Hook first**: In a component or hook, `usehooks-ts`'s `useEventListener`.
-  - **`createListeners` otherwise**: Where it can't reach the target, or the listener shares state with the rest of an effect, `@bvandrc/react-toolkit`'s `createListeners`, returning its `abort` as the cleanup, rather than pairing each add with a `removeEventListener` whose options must match. A listener used only there goes inline, since nothing needs its name to remove it.
-  - **`removeEventListener`**: Only for one listener that comes off on its own schedule while others stay.
+- **Event listeners**: `usehooks-ts`'s `useEventListener` where it reaches; otherwise `@bvandrc/react-toolkit`'s `createListeners`, returning its `abort` as the cleanup, with single-use listeners inline. `removeEventListener` only for one that comes off while others stay.
 - **Styling**
   - **Variant styling**: Styling variants (`variant`, `size`, ...) go through [`cva`](https://cva.style), typed with its `VariantProps`. A `cva` with no variants is just base classes: pass them to `cn` instead. Any other value-to-classes mapping is a module-level constant indexed into, never conditionals inside JSX.
   - **Tailwind sizing**: `size-X`, not `w-X h-X`.

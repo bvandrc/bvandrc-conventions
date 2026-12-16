@@ -35,7 +35,7 @@ Builds on `./typescript.md`; follow it too.
 - **Event listeners**
   - **Hook first**: In a component or hook, `usehooks-ts`'s `useEventListener`.
   - **Abort signal otherwise**: Where it can't reach the target, or the listener shares state with the rest of an effect, pass an `AbortController`'s `signal` to `addEventListener` and `abort()` it in the cleanup, rather than pairing each add with a `removeEventListener` whose options must match. A listener used only there goes inline, since nothing needs its name to remove it.
-  - **Several on one target**: Bind the target and options once, in a local `listen(type, listener)` or the repo's own helper, so each listener is one call.
+  - **Several on one target**: `@bvandrc/react-toolkit`'s `createListeners` binds the target and options once, so each listener is one call and `abort` removes them all.
   - **`removeEventListener`**: Only for one listener that comes off on its own schedule while others stay.
 - **Styling**
   - **Variant styling**: Styling variants (`variant`, `size`, ...) go through [`cva`](https://cva.style), typed with its `VariantProps`. A `cva` with no variants is just base classes: pass them to `cn` instead. Any other value-to-classes mapping is a module-level constant indexed into, never conditionals inside JSX.

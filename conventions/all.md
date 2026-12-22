@@ -13,7 +13,7 @@ Applies to every repo, independent of language or framework.
   - **Breaking changes**: `!` only in a repo that versions a public API.
   - **Squash merges**: the PR title is the commit message, with ` (#<number>)` appended.
   - **Squashing several PRs together**: only on command. One summary covering them all, with every PR number at the end, oldest first (`chore: update dependencies (#534, #538, #539)`).
-- **Updating a PR from `main`**: Merge the latest `main` in. If the branch's last commit was already a merge from `main`, squash the new merge and every consecutive one before it into a single merge commit, then push with `--force-with-lease`. Stop at the first commit that is anything else.
+- **Updating a PR from `main`**: Merge the latest `main` in, unless told to rebase. If the branch's last commit was already a merge from `main`, squash the new merge and every consecutive one before it into a single merge commit, then push with `--force-with-lease`. Stop at the first commit that is anything else.
   - **Keep it a merge commit**: its parents are the last commit before those merges and the latest `main`. A plain squash drops the `main` parent, which puts `main`'s changes in the PR's diff. With the new merge done and `<n>` merges in the run, counting it: `git reset --hard "$(git commit-tree 'HEAD^{tree}' -p HEAD~<n> -p origin/main -m "Merge branch 'main' into <branch>")"`.
 - **PR review threads**: On every thread you act on, reply with what changed (or why not), then resolve it.
 - **Labels**: Every PR, and every issue that asks for a change, carries at least one _type_ label; more than one is fine where a change really is more than one kind.

@@ -114,6 +114,7 @@ jobs:
           delete-branch: true
           commit-message: ${{ env.SYNC_MESSAGE }}
           title: ${{ env.SYNC_MESSAGE }}
+          labels: chore # the title's type, as all.md requires
           body: |
             Automated sync from https://github.com/${{ env.CONVENTIONS_REPO }}
 
